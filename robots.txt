@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trentonwilliams.org/sitemap.xml
