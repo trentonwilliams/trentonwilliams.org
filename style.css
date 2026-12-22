@@ -123,7 +123,7 @@ h1,h2,h3,.route strong,.topics strong{text-wrap:balance}
 .presskit{display:grid;grid-template-columns:300px 1fr;gap:48px;margin:20px 0 0;border-top:0;padding:30px 0}
 .presskit h2{margin-top:0}.presskit blockquote{background:#fff;margin-top:0}
 .beyond{border-top:0;margin-top:34px}
-.beyond-grid{max-width:none}.beyond-grid img{aspect-ratio:3/2}
+.beyond-grid{max-width:820px}.beyond-grid img{aspect-ratio:4/5;object-position:center}
 /* speaking */
 .sp-hero{padding:30px 0 6px;grid-template-columns:1fr 1fr}
 .sp-hero img{max-height:400px;object-fit:cover;object-position:50% 35%}
@@ -134,3 +134,39 @@ footer{background:var(--navy);color:#c8d3df;border-top:0}
 footer .foot a{color:#fff}
 footer::after{opacity:.10}
 @media (max-width:820px){.hero{grid-template-columns:1fr;gap:24px;padding-top:24px}.presskit{grid-template-columns:1fr;gap:6px}.about .portrait{position:static}}
+/* v5: brand mark + rolling phrase */
+.brand{display:flex;align-items:center;gap:11px}.brand .mark{width:40px;height:40px;flex:none}
+.brand .nm{display:block;font:600 20px/1.1 var(--serif);color:var(--ink)}
+.brand .roll{display:block;font:500 12.5px/16px var(--sans);color:var(--muted);height:16px;overflow:hidden;white-space:nowrap}
+.brand .roll .w{display:inline-flex;flex-direction:column;vertical-align:top;height:16px;overflow:hidden}
+.brand .roll b{font-weight:600;color:#9e1b32;line-height:16px;animation:roll5 15s infinite}
+@keyframes roll5{0%,17%{transform:translateY(0)}20%,37%{transform:translateY(-16px)}40%,57%{transform:translateY(-32px)}60%,77%{transform:translateY(-48px)}80%,97%{transform:translateY(-64px)}100%{transform:translateY(-80px)}}
+@media (prefers-reduced-motion:reduce){.brand .roll b{animation:none}}
+@media (max-width:1100px){.brand .roll{display:none}}
+@media (max-width:820px){.brand .roll{display:block}}
+.about-fig{margin:0;position:sticky;top:92px;align-self:start}.about-fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.about .about-fig .portrait{position:static}
+/* v6: photo sits on the sand band, thin white line between */
+.hero{padding-bottom:0}.hero-photo{align-self:end}.hero-photo img{margin-bottom:0}
+.hero + .bleed{margin-top:6px}
+/* v6: Resourceful card under the intro */
+.rs-card{display:flex;gap:16px;align-items:flex-start;margin:26px 0 0;padding:18px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid #9e1b32;border-radius:10px;box-shadow:0 6px 18px rgba(0,46,93,.06);max-width:560px}
+.rs-mark{width:44px;height:44px;flex:none;margin-top:2px}
+.rs-card p{margin:0}
+.rs-kick{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#9e1b32}
+.rs-head{font:600 21px/1.25 var(--serif);color:var(--navy);margin:3px 0 4px!important}
+.rs-sub{font-size:15px;line-height:1.5;color:var(--muted)}
+.rs-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px!important}
+.rs-btn{background:var(--navy);color:#fff!important;padding:8px 16px;border-radius:6px;font:600 14px/1 var(--sans);text-decoration:none}
+.rs-btn:hover{background:#9e1b32}
+.rs-more{font:600 14px/1 var(--sans);color:var(--navy);text-decoration:none;white-space:nowrap}
+.rs-more:hover{color:#9e1b32}
+/* v7: artistic photo treatment to match the home portrait (grayscale, crimson ring, sand block) */
+.portrait,.portrait.sm,.beyond-grid img,.sp-hero img{filter:grayscale(1) contrast(1.05);border-radius:3px;box-shadow:0 0 0 7px var(--bg),0 0 0 8.5px #9e1b32,20px 20px 0 8.5px #e8e0cf;transition:filter .5s ease}
+.portrait:hover,.beyond-grid img:hover,.sp-hero img:hover{filter:grayscale(0)}
+.beyond-grid{gap:44px}.beyond-grid figure,.sp-hero figure,.about-fig{padding:9px 28px 28px 9px}
+.band img{filter:grayscale(1) contrast(1.05);transition:filter .5s ease}.band img:hover{filter:grayscale(0)}
+.band img{box-shadow:0 0 0 7px var(--bg),0 0 0 8.5px #9e1b32}
+/* v7b: grayscale baked into files so the crimson ring and sand block keep their color */
+.portrait,.portrait.sm,.beyond-grid img,.sp-hero img,.band img{filter:none!important}
+.beyond-grid figcaption{margin-top:34px}
